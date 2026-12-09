@@ -2,16 +2,19 @@
 
 本仓库提供 Windows 软件、使用说明和界面预览。桌面应用源码不在本仓库分发。
 
-- **[下载 Windows 0.2.0 完整软件包](https://github.com/Myt-J/qurner-downloads/releases/download/v0.2.0/Qurner-0.2.0-Windows-x64.zip)**
+- **[下载 Windows 0.2.1 安装程序](https://github.com/Myt-J/qurner-downloads/releases/latest/download/Qurner-Setup.exe)**
+- [下载完整 ZIP](https://github.com/Myt-J/qurner-downloads/releases/download/v0.2.1/Qurner-0.2.1-Windows-x64.zip)
 - **[在线浏览界面](https://myt-j.github.io/qurner-downloads/)**
-- [下载离线预览 HTML](https://github.com/Myt-J/qurner-downloads/releases/download/v0.2.0/qurner-preview.html)
+- [下载离线预览 HTML](https://github.com/Myt-J/qurner-downloads/releases/latest/download/qurner-preview.html)
 - [使用说明](使用说明.md) · [所有发行版](https://github.com/Myt-J/qurner-downloads/releases)
 
 ## 安装与运行
 
 **Edge 提示“很少有人下载”？** 确认来自本仓库后，点击下载项右侧 **“…” →“保留”**；若有第二次确认，再选择 **“显示更多” →“仍然保留”**。[完整说明与校验方法](下载提示说明.md)。这条下载提示本身不是软件启动报错，不需要关闭安全保护。
 
-需要 Windows x64、D 盘与 WebView2 Runtime。完整解压 ZIP 到 D 盘，双击 Install-D.cmd 安装，之后使用安装目录里的 Launch-Qurner.cmd 启动。首次打开为空书库，请导入自己的书。
+需要 Windows x64、D 盘与 WebView2 Runtime。推荐下载 Qurner-Setup.exe，双击并选择“安装并打开”；ZIP 用户完整解压到 D 盘后双击 Install-D.cmd。安装后可直接打开 D:\Apps\Qurner\Qurner.exe 或同目录 Qurner.lnk。首次打开为空书库，请导入自己的书。
+
+0.2.1 新增免登录公开更新与单文件安装，改进窄窗口中英文阅读工具栏；保留原书库、自定义数据目录和升级前副本。
 
 支持 EPUB / TXT / PDF、收藏夹与元数据、目录和脚注、插图、阅读进度、书签、高亮批注、四种主题、备份恢复、中文/英文、自定义快捷键与多窗口。原始书籍只读。
 
@@ -21,6 +24,6 @@
 
 ## 当前版本说明
 
-0.2.0 内置更新检查仍连接旧私有源，公开下载用户请从此仓库的 Releases 获取新版。本版没有 Windows 发布者证书签名。卸载保留阅读数据；备份不包含原始电子书。分发包保留第三方组件的许可声明。
+0.2.0 用户请从本页手动升级一次；0.2.1 起可在应用设置中检查公开更新，无需 GitHub 登录或访问令牌。安装更新仍需确认。本版没有 Windows 发布者证书签名，新文件可能继续出现下载信誉提示。卸载保留阅读数据；备份不包含原始电子书。分发包保留第三方组件的许可声明。
 
 本仓库仅提交发布说明和网页预览；软件包通过 Releases 提供，不包含桌面应用源码、签名私钥、个人书库或开发日志。
