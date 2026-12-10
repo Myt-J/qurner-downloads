@@ -1,4 +1,161 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Qurner 完整版浏览演示</title><style>html{color-scheme:light dark}body{margin:0;padding:20px;background:light-dark(#eeeeee,#111111)}body>div{max-width:1280px;margin:auto}button{cursor:pointer}@media(max-width:570px){body{padding:0}}</style></head><body><div id="qurner-browse-preview" aria-label="Qurner 完整版浏览演示"></div>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Qurner 完整版浏览演示</title><style>html{color-scheme:light dark}body{margin:0;padding:20px;background:light-dark(#eeeeee,#111111)}body>div{max-width:1280px;margin:auto}button{cursor:pointer}@media(max-width:570px){body{padding:0}}</style><style data-qurner-reading-stats>#qurner-browse-preview .q-stats-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 12px;
+}
+#qurner-browse-preview .q-stats-summary section,
+#qurner-browse-preview .q-stats-card {
+  background: var(--q-panel);
+  border: 1px solid var(--q-line);
+  border-radius: 12px;
+  padding: 22px;
+  min-width: 0;
+}
+#qurner-browse-preview .q-stats-summary strong {
+  display: block;
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1.7;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+#qurner-browse-preview .q-stats-scope {
+  margin-bottom: 24px;
+  font-size: 12px;
+}
+#qurner-browse-preview .q-stats-card {
+  margin-bottom: 22px;
+}
+#qurner-browse-preview .q-stats-card .q-pagehead {
+  margin-bottom: 18px;
+}
+#qurner-browse-preview .q-stats-scale {
+  text-align: right;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+#qurner-browse-preview .q-stats-chart {
+  border: 0;
+  min-inline-size: 0;
+  margin: 0;
+  height: 210px;
+  display: grid;
+  gap: 6px;
+  align-items: end;
+  border-bottom: 1px solid var(--q-line);
+  padding: 0 2px 26px;
+  position: relative;
+}
+#qurner-browse-preview .q-stats-chart button {
+  height: 100%;
+  min-width: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-direction: column;
+  position: relative;
+  gap: 0;
+  border-radius: 4px;
+}
+#qurner-browse-preview .q-stats-chart button:hover {
+  background: var(--q-soft);
+}
+#qurner-browse-preview .q-stats-chart button[aria-pressed="true"] {
+  outline: 1px solid var(--q-accent);
+  outline-offset: 2px;
+}
+#qurner-browse-preview .q-stats-bar {
+  width: min(100%, 42px);
+  min-height: 2px;
+  background: var(--q-accent);
+  border-radius: 4px 4px 0 0;
+  display: block;
+  flex-shrink: 0;
+}
+#qurner-browse-preview .q-stats-chart small {
+  position: absolute;
+  top: calc(100% + 6px);
+  font-size: 11px;
+  color: var(--q-sub);
+  white-space: nowrap;
+}
+#qurner-browse-preview .q-stats-selected {
+  padding: 12px 16px;
+  background: var(--q-soft);
+  border-radius: 8px;
+  margin: 18px 0 12px;
+}
+#qurner-browse-preview .q-stats-timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+#qurner-browse-preview .q-stats-timeline > li {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  gap: 24px;
+  padding: 22px 0;
+  border-top: 1px solid var(--q-line);
+}
+#qurner-browse-preview .q-stats-timeline > li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+#qurner-browse-preview .q-stats-timeline time strong {
+  display: block;
+  font-size: 42px;
+  line-height: 1.2;
+  font-weight: 500;
+}
+#qurner-browse-preview .q-stats-timeline time span {
+  font-size: 12px;
+  color: var(--q-sub);
+}
+#qurner-browse-preview .q-stats-timeline ul {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+}
+#qurner-browse-preview .q-stats-timeline ul li {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 5px 0;
+  overflow-wrap: anywhere;
+}
+#qurner-browse-preview .q-stats-timeline ul span {
+  white-space: nowrap;
+  color: var(--q-sub);
+}
+#qurner-browse-preview .q-stats-empty {
+  padding: 28px 0;
+}
+#qurner-browse-preview .q-stats-empty p {
+  margin-top: 8px;
+}
+@media (max-width: 1000px) {
+  #qurner-browse-preview .q-stats-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 570px) {
+  #qurner-browse-preview .q-stats-card {
+    padding: 16px;
+  }
+  #qurner-browse-preview .q-stats-summary strong {
+    font-size: 20px;
+  }
+  #qurner-browse-preview .q-stats-chart {
+    gap: 3px;
+  }
+  #qurner-browse-preview .q-stats-timeline > li {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+</style></head><body><div id="qurner-browse-preview" aria-label="Qurner 完整版浏览演示"></div>
 <style>
 #qurner-browse-preview{--q-bg:light-dark(#f7f6f2,#222521);--q-panel:light-dark(#fffefa,#2c302b);--q-ink:light-dark(#28342c,#e5e9de);--q-sub:light-dark(#6a746b,#b5beb1);--q-line:light-dark(#e3e5dc,#485044);--q-soft:light-dark(#ebeee5,#384333);--q-accent:light-dark(#3c6045,#c0d5ac);--q-on:light-dark(#fffefa,#222b1e);--q-warm:light-dark(#f0e5d1,#4c4231);--q-cover:light-dark(#d9dfcd,#59644e);--q-coverink:light-dark(#344332,#eef0dd);color:var(--q-ink);background:var(--q-bg);border:1px solid var(--q-line);border-radius:12px;font:14px/1.6 'Segoe UI','Microsoft YaHei',sans-serif;overflow:hidden;min-height:850px;position:relative;box-sizing:border-box}
 #qurner-browse-preview *{box-sizing:border-box}
@@ -187,18 +344,18 @@ const settings=()=>({...state.prefs,...(current()?.overrides||{})});
 function valid(s){
 const str=v=>typeof v==='string'&&v.length<=4000,num=(v,min,max)=>Number.isFinite(v)&&v>=min&&v<=max,idx=v=>Number.isSafeInteger(v)&&v>=0;
 const prefs=(p,partial=false)=>p&&typeof p==='object'&&!Array.isArray(p)&&Object.keys(p).every(k=>Object.hasOwn(defaults,k))&&Object.entries({...(!partial?defaults:{}),...p}).every(([k,v])=>k==='font'?['serif','sans-serif','monospace'].includes(v):k==='mode'?['paged','scroll'].includes(v):k==='background'?v===''||/^#[0-9a-f]{6}$/i.test(v):num(v,{size:14,leading:1.4,width:360,gap:8,margin:12}[k],{size:32,leading:2.6,width:900,gap:40,margin:60}[k]));
-return s?.version===3&&['library','recent','favorites','collections','notes','trash','preferences','overview','reader'].includes(s.screen)&&['grid','list'].includes(s.view)&&str(s.filter)&&str(s.query)&&['all','TXT','EPUB','PDF'].includes(s.format)&&['recent','title','progress'].includes(s.sort)&&['appearance','data','keyboard','updates'].includes(s.settingsTab)&&['','toc','marks','find'].includes(s.side)&&idx(s.book)&&idx(s.chapter)&&prefs(s.prefs)&&Array.isArray(s.books)&&s.books.length<=100&&s.books.every(b=>idx(b.id)&&str(b.title)&&str(b.author)&&str(b.publisher||'')&&str(b.tags||'')&&num(b.progress,0,100)&&idx(b.chapter)&&idx(b.art)&&b.art<4&&num(b.minutes,0,100000000)&&['TXT','EPUB','PDF'].includes(b.format)&&Array.isArray(b.groups)&&b.groups.every(str)&&(!b.overrides||prefs(b.overrides,true))&&(!b.chapters||Array.isArray(b.chapters)&&b.chapters.length>0&&b.chapters.length<=400&&b.chapters.every(c=>str(c.title)&&Array.isArray(c.paragraphs)&&c.paragraphs.every(p=>typeof p==='string'&&p.length<=1048576))))&&new Set(s.books.map(b=>b.id)).size===s.books.length&&Array.isArray(s.notes)&&s.notes.length<=5000&&s.notes.every(n=>idx(n.book)&&idx(n.chapter)&&str(n.text)&&str(n.comment)&&['yellow','green','blue','pink'].includes(n.color))&&Array.isArray(s.marks)&&s.marks.every(m=>idx(m.book)&&idx(m.chapter))&&Array.isArray(s.groups)&&s.groups.every(str)&&['next','previous','bookmark','focus'].every(k=>str(s.shortcuts?.[k])&&s.shortcuts[k].length<30)&&Array.isArray(s.history)&&s.history.every(h=>idx(h.book)&&num(h.at,0,99999999999999))&&str(s.dataPath)&&['zh','en'].includes(s.lang)&&['auto','day','night','green','paper'].includes(s.theme);
+return s?.version===3&&['library','recent','statistics','favorites','collections','notes','trash','preferences','overview','reader'].includes(s.screen)&&['grid','list'].includes(s.view)&&str(s.filter)&&str(s.query)&&['all','TXT','EPUB','PDF'].includes(s.format)&&['recent','title','progress'].includes(s.sort)&&['appearance','data','keyboard','updates'].includes(s.settingsTab)&&['','toc','marks','find'].includes(s.side)&&idx(s.book)&&idx(s.chapter)&&prefs(s.prefs)&&Array.isArray(s.books)&&s.books.length<=100&&s.books.every(b=>idx(b.id)&&str(b.title)&&str(b.author)&&str(b.publisher||'')&&str(b.tags||'')&&num(b.progress,0,100)&&idx(b.chapter)&&idx(b.art)&&b.art<4&&num(b.minutes,0,100000000)&&['TXT','EPUB','PDF'].includes(b.format)&&Array.isArray(b.groups)&&b.groups.every(str)&&(!b.overrides||prefs(b.overrides,true))&&(!b.chapters||Array.isArray(b.chapters)&&b.chapters.length>0&&b.chapters.length<=400&&b.chapters.every(c=>str(c.title)&&Array.isArray(c.paragraphs)&&c.paragraphs.every(p=>typeof p==='string'&&p.length<=1048576))))&&new Set(s.books.map(b=>b.id)).size===s.books.length&&Array.isArray(s.notes)&&s.notes.length<=5000&&s.notes.every(n=>idx(n.book)&&idx(n.chapter)&&str(n.text)&&str(n.comment)&&['yellow','green','blue','pink'].includes(n.color))&&Array.isArray(s.marks)&&s.marks.every(m=>idx(m.book)&&idx(m.chapter))&&Array.isArray(s.groups)&&s.groups.every(str)&&['next','previous','bookmark','focus'].every(k=>str(s.shortcuts?.[k])&&s.shortcuts[k].length<30)&&Array.isArray(s.history)&&s.history.every(h=>idx(h.book)&&num(h.at,0,99999999999999))&&str(s.dataPath)&&['zh','en'].includes(s.lang)&&['auto','day','night','green','paper'].includes(s.theme);
 }
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch{toast=tr('浏览器存储不可用或已满，请导出演示备份。','Storage unavailable or full. Export a preview backup.');const live=root.querySelector('[role=status]');if(live)live.textContent=toast;}}
 function cover(b){return `<span class="q-cover" data-art="${b.art%4}"><span class="q-format">${b.format}</span><strong>${esc(b.title)}</strong><small>QURNER<br>READ SLOWLY</small></span>`;}
 function nav(a,zh,en,count){return btn(a,`${esc(tr(zh,en))}${count===undefined?'':`<em>${count}</em>`}`,state.screen===a?'q-selected':'');}
-function sidebar(){return `<aside class="q-sidebar"><div class="q-logo">QURNER</div><div class="q-local q-small">${tr('一本书，一段自己的时间','Make room for reading')}</div><nav class="q-nav" aria-label="${tr('主导航','Navigation')}">${nav('library','我的书库','Library',active().length)}${nav('recent','阅读历史','History')}${nav('favorites','我的收藏','Favorites')}${nav('collections','收藏夹','Collections',state.groups.length)}${nav('notes','摘录与笔记','Highlights & notes',state.notes.length)}${nav('trash','已移除书籍','Removed books')}<div class="q-navlabel">${tr('偏好','PREFERENCES')}</div>${nav('preferences','应用设置','Settings')}${nav('overview','功能导览','Feature guide')}</nav><div class="q-sidebar-foot q-small">${tr('完整版浏览演示','Full product preview')}<br>EPUB · TXT · PDF<br>${tr('离线可用 · 本机保存','Offline · saved locally')}</div></aside>`;}
+function sidebar(){return `<aside class="q-sidebar"><div class="q-logo">QURNER</div><div class="q-local q-small">${tr('一本书，一段自己的时间','Make room for reading')}</div><nav class="q-nav" aria-label="${tr('主导航','Navigation')}">${nav('library','我的书库','Library',active().length)}${nav('recent','阅读历史','History')}${nav('statistics','阅读统计','Reading statistics')}${nav('favorites','我的收藏','Favorites')}${nav('collections','收藏夹','Collections',state.groups.length)}${nav('notes','摘录与笔记','Highlights & notes',state.notes.length)}${nav('trash','已移除书籍','Removed books')}<div class="q-navlabel">${tr('偏好','PREFERENCES')}</div>${nav('preferences','应用设置','Settings')}${nav('overview','功能导览','Feature guide')}</nav><div class="q-sidebar-foot q-small">${tr('完整版浏览演示','Full product preview')}<br>EPUB · TXT · PDF<br>${tr('离线可用 · 本机保存','Offline · saved locally')}</div></aside>`;}
 function quickTheme(){return `<label class="q-flex q-small">${tr('主题','Theme')}<select class="q-field" data-input="theme" aria-label="${tr('快速切换主题','Quick theme')}">${themeOptions()}</select></label>`;}
 function top(){return `<header class="q-top"><label class="q-search"><span aria-hidden="true">⌕</span><input type="search" data-input="query" aria-label="${tr('搜索书名或作者','Search library')}" placeholder="${tr('搜索书名、作者、出版社或标签','Title, author, publisher or tag')}" value="${esc(state.query)}"></label>${quickTheme()}${btn('import','导入书籍','q-primary','Import books')}</header>`;}
 function heading(zh,en,sub,actions=''){return `<div class="q-pagehead"><div><h1>${tr(zh,en)}</h1><p class="q-small">${sub}</p></div>${actions}</div>`;}
 function library(){let books=state.screen==='trash'?state.books.filter(b=>b.removed):active();if(state.screen==='favorites')books=books.filter(b=>b.favorite);if(state.screen==='recent')books=books.filter(b=>b.progress>0);const q=state.query.toLocaleLowerCase();books=books.filter(b=>[b.title,b.author,b.publisher,b.year,b.tags].join(' ').toLocaleLowerCase().includes(q));if(state.filter==='reading')books=books.filter(b=>b.progress>0&&b.progress<100);if(state.filter==='unread')books=books.filter(b=>!b.progress);if(state.filter==='finished')books=books.filter(b=>b.progress===100);if(state.filter.startsWith('group:'))books=books.filter(b=>b.groups.includes(state.filter.slice(6)));if(state.format!=='all')books=books.filter(b=>b.format===state.format);books.sort(state.sort==='title'?(a,b)=>a.title.localeCompare(b.title):state.sort==='progress'?(a,b)=>b.progress-a.progress:(a,b)=>(b.lastRead||b.id)-(a.lastRead||a.id));
 const resume=active().filter(b=>b.progress>0&&b.progress<100).sort((a,b)=>(b.lastRead||0)-(a.lastRead||0))[0];
-return heading(state.screen==='trash'?'已移除书籍':state.screen==='recent'?'阅读历史':state.screen==='favorites'?'我的收藏':state.filter.startsWith('group:')?esc(state.filter.slice(6)):'我的书库',state.screen==='trash'?'Removed books':state.screen==='recent'?'Reading history':state.screen==='favorites'?'Favorites':state.filter.startsWith('group:')?esc(state.filter.slice(6)):'My library',tr(`${books.length} 本书 · 自拟示例内容，放心体验` ,`${books.length} books · original demo content`),`<span class="q-badge">${tr('完整版 · 0.2.2','FULL · 0.2.2')}</span>`)+
+return heading(state.screen==='trash'?'已移除书籍':state.screen==='recent'?'阅读历史':state.screen==='favorites'?'我的收藏':state.filter.startsWith('group:')?esc(state.filter.slice(6)):'我的书库',state.screen==='trash'?'Removed books':state.screen==='recent'?'Reading history':state.screen==='favorites'?'Favorites':state.filter.startsWith('group:')?esc(state.filter.slice(6)):'My library',tr(`${books.length} 本书 · 自拟示例内容，放心体验` ,`${books.length} books · original demo content`),`<span class="q-badge">${tr('完整版 · 0.2.3','FULL · 0.2.3')}</span>`)+
 (state.screen==='library'&&state.filter==='all'&&!q&&resume?`<section class="q-hero"><div><span class="q-small">${tr('继续阅读','READING NOW')}</span><h2>${esc(resume.title)}</h2><p class="q-small">${esc(resume.author)} · ${resume.format} · ${resume.progress}%</p><div class="q-flex">${btn('open:'+resume.id,'接着读','q-primary','Continue')}${btn('detail:'+resume.id,'查看详情','','Book details')}</div></div><div class="q-hero-art" aria-hidden="true"><div class="q-sun"></div><div class="q-hill"></div><div class="q-hill"></div></div></section>`:'')+
 (state.screen==='recent'?`<div class="q-summary"><span>${tr('累计示例阅读','Demo reading time')} <strong>${active().reduce((n,b)=>n+(b.minutes||0),0)}</strong> ${tr('分钟','min')}</span><span>${tr('已读完','Finished')} <strong>${active().filter(b=>b.progress===100).length}</strong> ${tr('本','books')}</span><span>${tr('最近打开','Last opened')} ${state.history.length?esc(state.books.find(b=>b.id===state.history[0].book)?.title||'—'):'—'}</span></div>`:'')+
 `<div class="q-toolbar"><select data-input="filter" aria-label="${tr('阅读状态','Reading status')}">${options([['all',tr('全部状态','All statuses')],['reading',tr('正在读','Reading')],['unread',tr('未读','Unread')],['finished',tr('已读完','Finished')]])}</select><select data-input="format" aria-label="${tr('格式筛选','Format filter')}">${options([['all',tr('所有格式','All formats')],['EPUB','EPUB'],['TXT','TXT'],['PDF','PDF']])}</select><span class="q-spacer"></span><select data-input="sort" aria-label="${tr('排序','Sort')}">${options([['recent',tr('最近阅读 / 加入','Recent')],['title',tr('书名排序','Title')],['progress',tr('阅读进度','Progress')]])}</select><div class="q-segment">${btn('grid','封面',state.view==='grid'?'q-selected':'','Grid')}${btn('list','列表',state.view==='list'?'q-selected':'','List')}</div></div>`+
@@ -210,7 +367,7 @@ function preferences(){const tabs=[['appearance','外观与阅读','Appearance']
 if(state.settingsTab==='appearance')body=row(tr('界面主题','Theme'),tr('封面和插图始终保持原色','Covers and illustrations keep their original colors'),`<select class="q-field" data-input="theme" aria-label="${tr('主题','Theme')}">${themeOptions()}</select>`)+controls(true);
 if(state.settingsTab==='data')body=row(tr('演示数据','Preview data'),tr('仅保存在当前浏览器，与桌面软件书库独立。','Stored in this browser, separate from the desktop library.'),`<span class="q-badge">${active().length} ${tr('本书','books')} · ${state.notes.length} ${tr('条笔记','notes')}</span>`)+row(tr('备份与恢复','Backup & restore'),tr('导出演示书库和设置。恢复前保留当前演示快照。','Export preview data and settings. A snapshot is kept before restore.'),`${btn('backup','导出备份','q-outline','Export backup')}${btn('snapshot','找回恢复前快照','','Previous snapshot')}<label class="q-upload">${tr('选择备份恢复','Restore backup')}<input type="file" accept=".json,application/json" data-input="restore"></label>`)+row(tr('完整性检查','Integrity check'),tr('检查演示记录、书签和笔记的关联。','Check preview book, bookmark and note references.'),`${btn('diagnose','开始检查','q-outline','Check now')}${btn('repair','修复失效关联','','Repair orphan references')}${diagnostic?`<p class="q-small" role="status">${esc(diagnostic)}</p>`:''}`)+row(tr('诊断报告','Diagnostics'),tr('下载不含正文、书名和路径的演示诊断。','Download preview diagnostics without text, titles or paths.'),btn('diagnosticexport','导出报告','q-outline','Export report'))+row(tr('数据目录','Data directory'),tr('目录迁移在桌面版执行，此处体验设置流程。','Directory migration runs in the desktop app. Preview the flow here.'),`<span class="q-path">${esc(state.dataPath)}</span>${btn('path','预览更改','','Preview change')}`);
 if(state.settingsTab==='keyboard')body=row(tr('界面语言','Language'),tr('中文与英文界面','Chinese and English interface'),`<select class="q-field" data-input="lang" aria-label="${tr('界面语言','Language')}"><option value="zh">简体中文</option><option value="en">English</option></select>`)+['next','previous','bookmark','focus'].map((k,i)=>row(tr(['下一章 / 页','上一章 / 页','添加书签','专注模式'][i],['Next chapter / page','Previous chapter / page','Bookmark','Focus mode'][i]),tr('点击后按一个按键，不与其他动作重复。','Focus the field and press a unique key.'),`<input class="q-field" data-key="${k}" value="${esc(state.shortcuts[k])}" aria-label="${tr(['下一页快捷键','上一页快捷键','书签快捷键','专注快捷键'][i],['Next shortcut','Previous shortcut','Bookmark shortcut','Focus shortcut'][i])}" readonly>`)).join('')+row('Esc',tr('关闭弹窗、设置或专注模式','Close dialog, settings or focus mode'),btn('resetkeys','恢复默认按键','q-outline','Reset shortcuts'));
-if(state.settingsTab==='updates')body=row(tr('当前版本','Current version'),tr('Windows 完整版 · 浏览演示','Windows full product · browser preview'),'<strong>Qurner 0.2.2</strong>')+row(tr('版本检查','Check for updates'),tr('演示检查流程，不连接更新服务。','Preview flow. No update service is contacted.'),`${btn('checkupdate','检查更新','q-outline','Check for updates')}${updateChecked?`<p role="status" class="q-small">${tr('演示结果：已是最新版本。','Demo result: you are up to date.')}</p>`:''}`)+row(tr('自动下载','Automatic download'),tr('安装前仍需明确确认；此开关仅保存在演示中。','Installation still requires confirmation. Preview setting only.'),`<label><input type="checkbox" data-input="autoDownload" ${state.autoDownload?'checked':''}> ${tr('有新版本时自动下载','Download new versions automatically')}</label>`)+row(tr('0.2.2 更新说明','0.2.2 release notes'),tr('多格式阅读、批注、备份、主题与多窗口。','Multi-format reading, annotations, backups, themes and multiple windows.'),`<a href="https://github.com/Myt-J/qurner-downloads/releases/latest" target="_blank" rel="noopener">${tr('查看 GitHub 发行版','View GitHub release')}</a>`);
+if(state.settingsTab==='updates')body=row(tr('当前版本','Current version'),tr('Windows 完整版 · 浏览演示','Windows full product · browser preview'),'<strong>Qurner 0.2.3</strong>')+row(tr('版本检查','Check for updates'),tr('演示检查流程，不连接更新服务。','Preview flow. No update service is contacted.'),`${btn('checkupdate','检查更新','q-outline','Check for updates')}${updateChecked?`<p role="status" class="q-small">${tr('演示结果：已是最新版本。','Demo result: you are up to date.')}</p>`:''}`)+row(tr('自动下载','Automatic download'),tr('安装前仍需明确确认；此开关仅保存在演示中。','Installation still requires confirmation. Preview setting only.'),`<label><input type="checkbox" data-input="autoDownload" ${state.autoDownload?'checked':''}> ${tr('有新版本时自动下载','Download new versions automatically')}</label>`)+row(tr('0.2.3 更新说明','0.2.3 release notes'),tr('多格式阅读、批注、备份、主题与多窗口。','Multi-format reading, annotations, backups, themes and multiple windows.'),`<a href="https://github.com/Myt-J/qurner-downloads/releases/latest" target="_blank" rel="noopener">${tr('查看 GitHub 发行版','View GitHub release')}</a>`);
 return heading('应用设置','Settings',tr('让界面适合你的阅读习惯。','Make Qurner your own.'))+`<div class="q-settingtabs" role="navigation" aria-label="${tr('设置分类','Settings categories')}">${tabs.map(([id,zh,en])=>btn('settingtab:'+id,tr(zh,en),state.settingsTab===id?'q-selected':'')).join('')}</div>${body}`;}
 function controls(global=false){const s=global?state.prefs:settings();return `<div class="q-readsettings" data-scope="${global?'global':'book'}">${!global?`<div class="q-control"><label>${tr('设置范围','Scope')}</label><select class="q-field" data-input="scope"><option value="book">${tr('仅这本书','This book')}</option><option value="global">${tr('使用全局默认','Use global defaults')}</option></select></div>`:''}${[['size','字号','Font size',14,32,1,'px'],['leading','行距','Line height',1.4,2.6,.1,''],['width','正文宽度','Text width',360,900,20,'px'],['gap','段间距','Paragraph gap',8,40,2,'px'],['margin','页边距','Margins',12,60,2,'px']].map(([k,zh,en,min,max,step,unit])=>`<div class="q-control"><label>${tr(zh,en)} <output>${s[k]}${unit}</output></label><input type="range" min="${min}" max="${max}" step="${step}" data-pref="${k}" value="${s[k]}" aria-label="${tr(zh,en)}"></div>`).join('')}<label class="q-control">${tr('字体','Font')}<select class="q-field" data-pref="font">${options([['serif',tr('宋体 / 衬线','Serif')],['sans-serif',tr('黑体 / 无衬线','Sans serif')],['monospace',tr('等宽','Monospace')]])}</select></label><label class="q-control">${tr('阅读方式','Reading mode')}<select class="q-field" data-pref="mode">${options([['paged',tr('分页','Paginated')],['scroll',tr('连续滚动','Scrolling')]])}</select></label><label class="q-control">${tr('自定义阅读背景','Custom reading background')}<input type="color" data-pref="background" value="${s.background||'#ffffff'}"></label><div class="q-control">${btn(global?'resetglobal':'resetbook','恢复默认','q-outline','Reset defaults')}<p class="q-small">${tr(global?'所有未覆盖的书籍继承这些设置。':'单书设置独立保存。示例正文演示排版覆盖。',global?'Books without overrides inherit these settings.':'Book settings are saved independently. Demo text previews overrides.')}</p></div></div>`;}
 function sideContent(){const b=current(),chs=bookChapters(b);if(state.side==='toc')return chs.map((c,i)=>btn('chapter:'+i,esc(b.format==='PDF'?`${tr('第','Page')} ${i+1}${tr(' 页','')}`:c.title),state.chapter===i?'q-selected':'')).join('');if(state.side==='marks')return state.marks.filter(m=>m.book===b.id).map(m=>`<div class="q-flex">${btn('chapter:'+m.chapter,esc(chs[m.chapter]?.title||String(m.chapter+1)))}${btn('unmark:'+m.chapter,'删除','','Remove')}</div>`).join('')||`<p class="q-small">${tr('还没有书签。','No bookmarks yet.')}</p>`;return `<input class="q-field" data-input="find" type="search" value="${esc(find)}" aria-label="${tr('书内搜索','Search this book')}" placeholder="${tr('搜索正文','Search text')}">${find?chs.flatMap((c,ch)=>c.paragraphs.filter(p=>p.includes(find)).map(p=>btn('chapter:'+ch,esc(p.slice(0,80))+'…'))).join('')||`<p>${tr('没有匹配内容','No results')}</p>`:`<p class="q-small">${tr('输入关键词查找章节中的内容。','Search for words in the chapters.')}</p>`}`;}
@@ -232,8 +389,21 @@ if(modal==='path'){title=tr('更改数据目录','Change data directory');conten
 if(modal==='restore'){title=tr('恢复演示备份','Restore preview backup');content=`<p>${tr('这将替换当前浏览器中的演示书库和设置。当前演示数据会先保存在本机恢复快照中；桌面软件的数据不受影响。','This replaces this browser’s preview library and settings. Current preview data is saved as a local recovery snapshot. Desktop data is unaffected.')}</p><p>${restoreData?.books?.length||0} ${tr('本书','books')} · ${restoreData?.notes?.length||0} ${tr('条笔记','notes')}</p><div class="q-dialogactions">${btn('confirmrestore','确认替换演示数据','q-primary','Replace preview data')}</div>`;}
 return `<div class="q-overlay"><section role="dialog" aria-modal="true" aria-labelledby="q-dialog-title" class="q-dialog"><div class="q-pagehead"><h2 id="q-dialog-title">${title}</h2>${btn('close','关闭','','Close')}</div><div role="status" class="q-modalstatus">${esc(toast)}</div>${content}</section></div>`;}
 function notice(){return `<div class="q-toast" role="status" ${toast?'':'hidden'}>${esc(toast)}</div>`;}
+let statsPeriod=7,statsDay='';
+function statsDuration(seconds){const minutes=Math.floor(seconds/60),hours=Math.floor(minutes/60);return hours?tr(`${hours} 小时 ${minutes%60} 分钟`,`${hours} h ${minutes%60} min`):tr(`${minutes} 分钟`,`${minutes} min`);}
+function statistics(){
+ const samples=[720,0,1500,660,0,1980,480],today=new Date();
+ const days=Array.from({length:statsPeriod},(_,i)=>{const date=new Date(today.getFullYear(),today.getMonth(),today.getDate()-statsPeriod+i+1,12),key=`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;return {date,key,seconds:state.books.length?samples[(i-statsPeriod+7)]||0:0,label:date.toLocaleDateString(state.lang==='en'?'en-US':'zh-CN',{month:'long',day:'numeric',weekday:'short'})};});
+ const max=Math.max(60,...days.map(d=>d.seconds)),selected=days.find(d=>d.key===statsDay)||days[days.length-1],total=state.books.reduce((sum,b)=>sum+b.minutes*60,0);
+ const cards=[[tr('累计阅读','Total reading'),statsDuration(total)],[tr('书库内读完','Finished in library'),active().filter(b=>b.progress===100).length],[tr('示例阅读日','Sample reading days'),days.filter(d=>d.seconds>0).length],[tr('摘录与笔记','Highlights & notes'),state.notes.length]];
+ return heading('阅读统计','Reading statistics',tr('浏览演示：以下逐日时长为示例分布，不代表本机软件记录。','Browser demo: the daily distribution below is sample data, not desktop reading records.'))+
+ `<div class="q-stats-summary">${cards.map(([name,value])=>`<section><p class="q-small">${name}</p><strong>${value}</strong></section>`).join('')}</div><p class="q-small q-stats-scope">${tr('桌面版按实际阅读记录统计，旧版累计时长不倒推日期。','The desktop app records actual reading. Earlier totals are never assigned invented dates.')}</p>`+
+ `<section class="q-stats-card"><div class="q-pagehead"><div><h2>${tr('阅读时长分布','Reading time by day')}</h2><p class="q-small">${days[0].key} — ${days[days.length-1].key}</p></div><fieldset class="q-segment" aria-label="${tr('统计周期','Statistics period')}">${[7,30].map(n=>`<button type="button" data-action="stats-range:${n}" aria-pressed="${statsPeriod===n}" class="${statsPeriod===n?'q-selected':''}">${tr(`最近 ${n} 天`,`Last ${n} days`)}</button>`).join('')}</fieldset></div><div class="q-stats-scale q-small">${tr('图表上限','Chart maximum')} · ${statsDuration(max)}</div><fieldset class="q-stats-chart" style="grid-template-columns:repeat(${statsPeriod},minmax(0,1fr))" aria-label="${tr('逐日阅读时长，选择日期查看详情','Daily reading time. Select a date for details')}">${days.map((d,i)=>`<button type="button" data-action="stats-day:${d.key}" aria-label="${esc(d.label)}：${statsDuration(d.seconds)}" aria-pressed="${d.key===selected.key}"><span class="q-stats-bar" style="height:${Math.max(1,d.seconds/max*100)}%;opacity:${d.seconds?1:.2}"></span><small>${statsPeriod===7||i%5===0||i===statsPeriod-1?`${d.date.getMonth()+1}/${d.date.getDate()}`:'&nbsp;'}</small></button>`).join('')}</fieldset><p class="q-stats-selected" role="status">${esc(selected.label)} · ${statsDuration(selected.seconds)} · ${tr('示例','Sample')}</p></section>`+
+ `<section class="q-stats-card"><div class="q-pagehead"><div><h2>${tr('阅读历程','Reading journey')}</h2><p class="q-small">${tr('下列为示例阅读历程。','Sample reading journey below.')}</p></div></div><ol class="q-stats-timeline">${days.filter(d=>d.seconds>0).reverse().map(d=>`<li><time datetime="${d.key}"><strong>${d.date.getDate()}</strong><span>${d.date.toLocaleDateString(state.lang==='en'?'en-US':'zh-CN',{year:'numeric',month:'long'})}</span></time><div><h3>${statsDuration(d.seconds)}</h3><p class="q-small">${esc(d.label)}</p><ul><li>${esc(state.books[0]?.title||tr('示例书籍','Sample book'))}<span>${tr('示例','Sample')}</span></li></ul></div></li>`).join('')}</ol></section>`;
+}
+
 function render(){const focused=document.activeElement;const focusKey=focused?.dataset?.action;root.dataset.theme=state.theme;document.documentElement.lang=state.lang==='en'?'en':'zh-CN';const s=state.screen==='reader'?settings():state.prefs;root.style.setProperty('--q-fontsize',s.size+'px');root.style.setProperty('--q-leading',s.leading);root.style.setProperty('--q-pagewidth',s.width+'px');root.style.setProperty('--q-paragap',s.gap+'px');root.style.setProperty('--q-margin',s.margin+'px');root.style.setProperty('--q-font',s.font==='serif'?"'SimSun',serif":s.font==='sans-serif'?"'Segoe UI','Microsoft YaHei',sans-serif":'monospace');root.style.setProperty('--q-reading-bg',s.background||'var(--q-bg)');root.style.setProperty('--q-reading-ink',s.background?(parseInt(s.background.slice(1,3),16)*.299+parseInt(s.background.slice(3,5),16)*.587+parseInt(s.background.slice(5,7),16)*.114>150?'#252525':'#eeeeee'):'var(--q-ink)');
-root.innerHTML=state.screen==='reader'?reader():`<div class="q-shell">${sidebar()}<div class="q-workspace">${top()}${notice()}<main>${state.screen==='collections'?collections():state.screen==='notes'?notes():state.screen==='preferences'?preferences():state.screen==='overview'?overview():library()}</main></div></div>`;root.insertAdjacentHTML('beforeend',dialog());
+root.innerHTML=state.screen==='reader'?reader():`<div class="q-shell">${sidebar()}<div class="q-workspace">${top()}${notice()}<main>${state.screen==='collections'?collections():state.screen==='notes'?notes():state.screen==='preferences'?preferences():state.screen==='overview'?overview():state.screen==='statistics'?statistics():library()}</main></div></div>`;root.insertAdjacentHTML('beforeend',dialog());
 root.querySelectorAll('[data-input]').forEach(el=>{const k=el.dataset.input;if(['theme','lang','format','sort','view','filter'].includes(k))el.value=state[k];});root.querySelectorAll('select[data-pref]').forEach(el=>el.value=(el.closest('[data-scope]').dataset.scope==='global'?state.prefs:settings())[el.dataset.pref]);if(modal){root.querySelector('.q-shell,.q-reader').inert=true;const target=root.querySelector('[role=dialog] input,[role=dialog] textarea,[role=dialog] button');target?.focus({preventScroll:true});}else if(focusKey){Array.from(root.querySelectorAll('[data-action]')).find(el=>el.dataset.action===focusKey)?.focus({preventScroll:true});}}
 function close(){modal='';toast='';render();if(lastFocus)Array.from(root.querySelectorAll('[data-action]')).find(el=>el.dataset.action===lastFocus)?.focus({preventScroll:true});}
 function openModal(name){lastFocus=document.activeElement?.dataset?.action;modal=name;toast='';}
@@ -241,10 +411,10 @@ function finishSession(){if(sessionAt){const b=current();if(b)b.minutes=(b.minut
 function openBook(id,chapter){const b=state.books.find(b=>b.id===id);if(!b||b.removed)return;finishSession();state.book=id;zoom=b.zoom||100;state.chapter=chapter??b.chapter??0;state.screen='reader';state.panel=false;modal='';toast='';state.zen=false;b.lastRead=Date.now();state.history=[{book:id,at:b.lastRead},...state.history].slice(0,50);sessionAt=Date.now();}
 function move(ch){const b=current(),max=bookChapters(b).length-1;state.chapter=Math.max(0,Math.min(max,ch));b.chapter=state.chapter;b.progress=Math.round((state.chapter+1)/(max+1)*100);}
 function download(name,value,type='application/json'){const url=URL.createObjectURL(new Blob([typeof value==='string'?value:JSON.stringify(value,null,2)],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-function report(){const ids=new Set(state.books.map(b=>b.id));return {preview:true,version:'0.2.2',books:state.books.length,notes:state.notes.length,bookmarks:state.marks.length,orphanNotes:state.notes.filter(n=>!ids.has(n.book)).length,orphanBookmarks:state.marks.filter(n=>!ids.has(n.book)).length};}
+function report(){const ids=new Set(state.books.map(b=>b.id));return {preview:true,version:'0.2.3',books:state.books.length,notes:state.notes.length,bookmarks:state.marks.length,orphanNotes:state.notes.filter(n=>!ids.has(n.book)).length,orphanBookmarks:state.marks.filter(n=>!ids.has(n.book)).length};}
 root.addEventListener('click',async e=>{const el=e.target.closest('[data-action]');if(!el)return;const a=el.dataset.action,[name,arg]=a.split(':');if(a==='close'){close();return;}toast='';
-if(['library','recent','favorites','collections','notes','trash','preferences','overview'].includes(a)){finishSession();state.screen=a;state.query='';state.filter='all';modal='';}
-else if(name==='open')openBook(Number(arg));else if(name==='detail'){detail=Number(arg);openModal('detail');}
+if(['library','recent','statistics','favorites','collections','notes','trash','preferences','overview'].includes(a)){finishSession();state.screen=a;state.query='';state.filter='all';modal='';}
+else if(name==='stats-range'){statsPeriod=Number(arg)===30?30:7;statsDay='';}else if(name==='stats-day'){statsDay=arg;}else if(name==='open')openBook(Number(arg));else if(name==='detail'){detail=Number(arg);openModal('detail');}
 else if(a==='demoepub'||a==='demoPDF'){const b=active().find(b=>b.format===(a==='demoPDF'?'PDF':'EPUB'));if(b)openBook(b.id);else{openModal('import');queue=[{name:a==='demoPDF'?'纸上旅程.pdf':'山间来信.epub',format:a==='demoPDF'?'PDF':'EPUB'}];}}
 else if(a==='import'){openModal('import');queue=[];}else if(name==='sample'){if(queue.length<16)queue.push({name:{txt:'山路与风.txt',epub:'光的来处.epub',pdf:'山川图册.pdf'}[arg],format:arg.toUpperCase()});}
 else if(name==='unqueue')queue.splice(Number(arg),1);
